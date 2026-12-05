@@ -1,0 +1,336 @@
+.quest-counter {
+    position: relative;          /* lifts it above any background overlay */
+    z-index: 2;
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: var(--gold, #d4af37);
+    border: 2px solid var(--gold, #d4af37);
+    border-radius: 999px;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.quest-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 380px;
+            margin-bottom: 0;
+            padding-top: 1.6rem;
+        }
+        .quest-card .quest-task {
+            font-size: 1.1rem;
+            flex: 1;
+        }
+        .quest-card .quest-reward {
+            border-top: 2px dashed rgba(45, 35, 24, .35);
+            padding-top: .75rem;
+            margin-bottom: 1.25rem;
+        }
+        .quest-card .quest-reward strong {
+            font-family: 'Cinzel', Georgia, serif;
+            color: var(--green);
+        }
+        .quest-card .hx-btn {
+            width: 100%;
+            font-size: 1.1rem;
+            padding: .9rem 2.5rem;
+        }
+        .quest-card .hx-btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .35);
+        }
+        .quest-ongoing { outline: 3px solid var(--crimson); outline-offset: 2px; }
+
+html, body { height: 100%; margin: 0; }
+
+body.end-page { display: flex; flex-direction: column; }
+
+.end-page .end-scene {
+    flex: 1;
+    position: relative;
+    background: url("Resources/HxHnull.jpeg") center / cover no-repeat;
+}
+
+.end-page .end-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+}
+
+.end-page .end-question {
+    grid-column: 2;
+    margin: 0;
+    text-align: center;
+    color: #fff;
+    font-family: "Cinzel", serif;
+    font-weight: 800;
+    font-size: clamp(1rem, 2.5vw, 1.75rem);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* .hx-btn.end-return has higher specificity than .hx-btn, so it wins regardless of order */
+.hx-btn.end-return {
+    grid-column: 3;
+    justify-self: end;
+    width: auto;
+    margin: 0;
+    padding: 1.1rem 3rem;
+    text-decoration: none;
+}
+.hx-btn.end-return:hover { color: #fff; }
+
+@media (max-width: 600px) {
+    .end-page .end-bar { grid-template-columns: 1fr; gap: 0.75rem; }
+    .end-page .end-question,
+    .hx-btn.end-return { grid-column: 1; justify-self: center; }
+}
+
+/* Gear icon in the header, far right */
+/* Header icons */
+.profile-link {
+    position: absolute;
+    top: 50%;
+    left: 1.25rem;
+    transform: translateY(-50%);
+    color: var(--gold);
+    text-decoration: none;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 800;
+}
+.profile-link:hover { color: #fff; }
+.profile-link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.gear-menu {
+    position: absolute;
+    top: 50%;
+    right: 1.25rem;
+    transform: translateY(-50%);
+}
+.gear-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--gold);
+    line-height: 0;
+    cursor: pointer;
+}
+.gear-link:hover { color: #fff; }
+.gear-link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* Dropdown styled like the rest of the site */
+.gear-menu .dropdown-menu {
+    background: var(--green);
+    border: 2px solid var(--gold);
+    border-radius: 0;
+    min-width: 10rem;
+}
+.gear-menu .dropdown-item {
+    color: #fff;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 600;
+}
+.gear-menu .dropdown-item:hover,
+.gear-menu .dropdown-item:focus { background: var(--crimson); color: #fff; }
+
+        /* The big framed card from the sketch */
+        .profile-card {
+            background: #fbf6e6;
+            border: 4px solid #1a1a1a;
+            box-shadow: inset 0 0 0 3px var(--gold), 0 8px 18px rgba(0, 0, 0, .25);
+            padding: 2rem;
+        }
+
+        .profile-card .details dt {
+            font-family: 'Cinzel', Georgia, serif;
+            font-weight: 800;
+            color: var(--green);
+            font-size: 1rem;
+        }
+        .profile-card .details dd { margin-bottom: 1rem; color: #2d2318; }
+
+        /* Nen type box (bottom left) */
+        .nen-box {
+            border: 4px solid #1a1a1a;
+            background: #fff;
+            padding: .75rem;
+            text-align: center;
+        }
+        .nen-box h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-weight: 800;
+            font-size: 1rem;
+            text-align: left;
+            margin: 0 0 .5rem;
+        }
+        .nen-box img { max-width: 100%; max-height: 260px; object-fit: contain; }
+
+        /* Photo picker box (top right) */
+        .photo-box {
+            border: 4px solid #1a1a1a;
+            background: #fff;
+            padding: .75rem;
+            text-align: center;
+        }
+        .photo-preview {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #e6dfc9;
+            display: block;
+            margin-bottom: .75rem;
+        }
+
+        /* Save button: reuse .hx-btn but don't stretch it */
+        .hx-btn.save-btn {
+            width: auto;
+            padding: 1rem 3rem;
+            font-size: clamp(1rem, 2vw, 1.4rem);
+        }
+
+.hall-bg {
+    background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(242,201,76,.30), transparent 70%),    /* gold spotlight at the top */
+        radial-gradient(ellipse 80% 40% at 50% 100%, rgba(142,27,46,.35), transparent 70%),   /* crimson glow at the bottom */
+        radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.65) 100%),            /* dark edges */
+        repeating-linear-gradient(45deg,  rgba(212,167,44,.12) 0 1px, transparent 1px 64px),
+        repeating-linear-gradient(-45deg, rgba(212,167,44,.12) 0 1px, transparent 1px 64px),  /* large gold diamonds */
+        repeating-linear-gradient(45deg,  rgba(255,255,255,.03) 0 1px, transparent 1px 16px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 1px, transparent 1px 16px), /* fine lattice */
+        linear-gradient(180deg, #11402c, #0a2218);                                            /* green base */
+}
+
+/* Bootstrap has no textures, so these few rules are the only custom CSS */
+:root {
+--green: #0b5d3b;
+--crimson: #8e1b2e;
+--gold: #d4a72c;
+--nail: radial-gradient(circle, #d9d0bd 0 2.5px, #2b1a0c 3px 4px, transparent 4.5px) no-repeat;
+}
+
+body { font-family: 'Special Elite', 'Courier New', monospace; }
+h1, .hx-btn { font-family: 'Cinzel', Georgia, serif; }
+
+/* Side panels reach the line: 20% each, with a dark edge on the inner side */
+.side { flex: 0 0 20%; max-width: 20%; }
+.side-l { border-right: 4px solid #1a1a1a; }
+.side-r { border-left: 4px solid #1a1a1a; }
+
+/* Wood: stacked grain lines at different spacings, plus nails in the corners */
+.wood {
+background:
+    var(--nail) left 9px top 9px / 16px 16px,
+    var(--nail) right 9px top 9px / 16px 16px,
+    var(--nail) left 9px bottom 9px / 16px 16px,
+    var(--nail) right 9px bottom 9px / 16px 16px,
+    repeating-linear-gradient(0deg, rgba(60,30,10,.22) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgba(255,225,170,.12) 0 2px, transparent 2px 11px),
+    repeating-linear-gradient(0deg, rgba(40,20,5,.15) 0 3px, transparent 3px 17px),
+    linear-gradient(180deg, #b0814a, #8f6234);
+border: 3px solid #3b2412;
+box-shadow: 0 5px 12px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,225,170,.18);
+}
+
+.sign h1 {
+color: #2b1708;
+text-shadow: 0 1px 0 rgba(255,225,170,.45);
+font-weight: 800;
+letter-spacing: .04em;
+}
+/* multiply makes the logo's white JPG background blend into the plate */
+.logo-plate {
+background: #f1e6c8;
+border: 3px solid #3b2412;
+padding: .1rem .6rem;
+}
+.logo-plate img { mix-blend-mode: multiply; height: 64px; }
+
+/* Postboard: wooden frame around a cork surface */
+.cork {
+background:
+    radial-gradient(rgba(70,40,15,.35) 1px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(rgba(255,230,180,.28) 1px, transparent 1.6px) 4px 5px / 13px 13px,
+    radial-gradient(rgba(60,30,10,.25) 1.5px, transparent 2.2px) 7px 2px / 17px 17px,
+    #b98650;
+box-shadow: inset 0 0 28px rgba(0,0,0,.5);
+}
+
+/* Pinned paper notes */
+.note {
+position: relative;
+background: linear-gradient(180deg, #f8f0d8, #f1e6c6);
+color: #2d2318;
+line-height: 1.65;
+padding: 1.1rem 1.25rem .9rem;
+margin-bottom: 1.4rem;
+box-shadow: 2px 5px 9px rgba(0,0,0,.38);
+}
+.note:nth-child(odd)  { transform: rotate(-.4deg); }
+.note:nth-child(even) { transform: rotate(.4deg); }
+.note::before {
+content: '';
+position: absolute;
+top: -9px; left: 50%;
+width: 16px; height: 16px;
+margin-left: -8px;
+border-radius: 50%;
+background: radial-gradient(circle at 35% 30%, #ff8f85, #c0222c 55%, #6e0f16);
+box-shadow: 0 3px 4px rgba(0,0,0,.45);
+}
+.note p:last-child { margin-bottom: 0; }
+.note-key { background: linear-gradient(180deg, #f2dfa4, #e8d08a); }
+
+/* Yes / No: license-card style buttons */
+.hx-btn {
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+align-items: center;
+width: 100%;
+padding: 1.1rem .75rem;
+color: #fff;
+font-weight: 800;
+font-size: clamp(1.3rem, 2.4vw, 2rem);
+letter-spacing: .12em;
+border: 3px solid var(--gold);
+box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), 0 5px 10px rgba(0,0,0,.35);
+cursor: pointer;
+transition: transform .15s, box-shadow .15s;
+}
+.hx-btn small {
+font-family: 'Special Elite', monospace;
+font-weight: 400;
+font-size: .8rem;
+letter-spacing: .02em;
+opacity: .9;
+}
+.hx-btn::before, .hx-btn::after { color: var(--gold); font-size: .9rem; position: absolute; top: 50%; transform: translateY(-50%); content: '\25C6'; }
+.hx-btn::before { left: 14px; }
+.hx-btn::after  { right: 14px; }
+.hx-btn:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 3px rgba(0,0,0,.35), 0 10px 16px rgba(0,0,0,.4); }
+.hx-btn:active { transform: translateY(1px); }
+.hx-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hx-yes { background: linear-gradient(180deg, #14804f, var(--green)); }
+.hx-no  { background: linear-gradient(180deg, #a8243a, #7a1424); }
+
+@media (prefers-reduced-motion: reduce) {
+.hx-btn, .hx-btn:hover { transition: none; transform: none; }
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+}
