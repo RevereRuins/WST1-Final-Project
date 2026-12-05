@@ -4,7 +4,7 @@ File index: HxH/Resources/flowchart/flowchart.jpg
 
 Anything related to HunterXHunter is entirely fanmade and that this is not associated with the following media whatsoever. Please support the actual creators by buying their own products.
 
-!!TRANSPARENT!!: AI is used in CSS mostly and a little bit of bugfixing.
+!!TRANSPARENCY!!: AI is used in CSS mostly and mostly in bugfixing. 
 
 The rest of the HTML building and ideas were made by me.
 
