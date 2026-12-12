@@ -1,4 +1,4 @@
-Download the WST1-Final-Project as a the file source.
+Download the WST1-Final-Project as a the file source to access the web or test it.
 
 Please refer to the Events to see how does the flow works in HxH Website.
 
