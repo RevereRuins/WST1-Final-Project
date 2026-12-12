@@ -1,3 +1,5 @@
+Download the WST1-Final-Project as a the file source.
+
 Please refer to the Events to see how does the flow works in HxH Website.
 
 File index: HxH/Resources/flowchart/flowchart.jpg
